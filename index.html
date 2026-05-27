@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Assouline Wigs — Client Files</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--bg2:#f5f5f3;--bg3:#eeecea;--text:#1a1a1a;--text2:#666660;--text3:#999993;--border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);--purple:#534AB7;--pl:#EEEDFE;--pd:#3C3489;--radius:8px;--rlg:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1c1e;--bg2:#2c2c2e;--bg3:#3a3a3c;--text:#f2f2f7;--text2:#aeaeb2;--text3:#6e6e73;--border:rgba(255,255,255,0.12);--border2:rgba(255,255,255,0.22);--pl:#2d2a5e}}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg2);color:var(--text);min-height:100vh}
+#loginScreen{display:none;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+.lcard{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rlg);padding:2.5rem 2rem;width:100%;max-width:360px;text-align:center}
+.lcard h1{font-size:20px;font-weight:500;margin-bottom:6px}
+.lcard p{font-size:13px;color:var(--text2);margin-bottom:1.5rem}
+.lcard input{width:100%;padding:10px 14px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-size:15px;margin-bottom:10px;text-align:center;letter-spacing:2px}
+.lerr{color:#A32D2D;font-size:13px;margin-bottom:8px;display:none}
+#appScreen{display:none}
+.topbar{background:var(--bg);border-bottom:0.5px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.topbar h1{font-size:17px;font-weight:500;flex:1}
+.sw{position:relative;flex:2;min-width:180px}
+.sw input{width:100%;padding:8px 12px 8px 34px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-size:14px}
+.sw .ti{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text3)}
+.content{padding:20px;max-width:1100px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0.5px solid var(--border2);border-radius:var(--radius);background:transparent;color:var(--text);font-size:13px;cursor:pointer;white-space:nowrap;font-family:inherit;transition:background 0.1s}
+.btn:hover{background:var(--bg2)}
+.bp{background:var(--purple);border-color:var(--purple);color:#fff}.bp:hover{background:var(--pd)}
+.bsm{padding:5px 10px;font-size:12px}
+.bd{border-color:#A32D2D;color:#A32D2D}.bd:hover{background:#FCEBEB}
+.bmail{background:#EA4335;border-color:#EA4335;color:#fff}.bmail:hover{background:#c33428}
+.sync{font-size:12px;color:var(--text3);display:flex;align-items:center;gap:4px}
+.sdot{width:8px;height:8px;border-radius:50%;background:#ccc;flex-shrink:0}
+.sdot.ok{background:#3B6D11}.sdot.saving{background:#854F0B;animation:pulse 1s infinite}.sdot.error{background:#A32D2D}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:20px}
+.ccard{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rlg);padding:14px;cursor:pointer;transition:border-color 0.15s}
+.ccard:hover{border-color:var(--border2)}.ccard.active{border:1.5px solid var(--purple)}
+.av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;margin-bottom:10px}
+.cn{font-size:14px;font-weight:500;margin-bottom:3px}.cm{font-size:12px;color:var(--text2)}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;margin-top:6px}
+.bg{background:#EAF3DE;color:#3B6D11}.ba{background:#FAEEDA;color:#854F0B}.bb{background:#E6F1FB;color:#185FA5}.br{background:#FCEBEB;color:#A32D2D}.bgy{background:#F1EFE8;color:#5F5E5A}.bpu{background:#EEEDFE;color:#3C3489}
+.dp{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rlg);padding:20px;display:none}
+.dp.open{display:block}
+.dh{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:16px;border-bottom:0.5px solid var(--border);flex-wrap:wrap}
+.dav{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:500;flex-shrink:0}
+.dn{font-size:18px;font-weight:500}.ds{font-size:13px;color:var(--text2);margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cbtn{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:none;text-decoration:none}
+.cwa{background:#25D366;color:#fff}.cwa:hover{background:#1da851}
+.cgm{background:#EA4335;color:#fff}.cgm:hover{background:#c33428}
+.tabs{display:flex;border-bottom:0.5px solid var(--border);margin-bottom:20px;overflow-x:auto}
+.tab{padding:8px 14px;font-size:13px;cursor:pointer;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-0.5px;white-space:nowrap}
+.tab.active{color:var(--purple);border-bottom-color:var(--purple);font-weight:500}
+.tc{display:none}.tc.active{display:block}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;font-size:13px}
+.ir{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:0.5px solid var(--border)}
+.il{color:var(--text2);font-size:12px}.iv{font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.sc{background:var(--bg2);border-radius:var(--radius);padding:10px;text-align:center}
+.sn{font-size:20px;font-weight:500}.sl{font-size:11px;color:var(--text2);margin-top:2px}
+.oc{border:0.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.ot{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.oi{font-size:14px;font-weight:500}.od{font-size:12px;color:var(--text2)}
+.odet{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:10px}
+.stit{font-size:11px;font-weight:500;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em}
+.pipeline{display:flex;align-items:flex-start;margin:10px 0 14px;overflow-x:auto;padding-bottom:6px}
+.ps{display:flex;flex-direction:column;align-items:center;flex:1;min-width:64px;position:relative}
+.ps:not(:last-child)::after{content:'';position:absolute;top:13px;left:calc(50% + 14px);right:calc(-50% + 14px);height:2px;background:var(--border)}
+.ps.done:not(:last-child)::after,.ps.cur:not(:last-child)::after{background:#AFA9EC}
+.pd{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;z-index:1;position:relative;flex-shrink:0}
+.ps.done .pd{background:var(--purple);border-color:var(--purple);color:#fff}
+.ps.cur .pd{border-color:var(--purple);color:var(--purple);box-shadow:0 0 0 3px var(--pl)}
+.ps.pend .pd{color:var(--text3)}
+.pl{font-size:9px;margin-top:5px;text-align:center;color:var(--text2);line-height:1.3;max-width:62px;word-break:break-word}
+.ps.done .pl{color:var(--purple)}.ps.cur .pl{color:var(--purple);font-weight:600}
+.pbar{height:6px;border-radius:3px;background:var(--bg3);margin:4px 0 6px;overflow:hidden}
+.pfill{height:100%;border-radius:3px;background:var(--purple)}
+.nc{background:var(--bg2);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.6}
+.nd{font-size:11px;color:var(--text2);margin-bottom:4px}
+.ei{font-size:12px;color:var(--text2);padding:4px 0;border-bottom:0.5px solid var(--border);line-height:1.5}
+.ei:last-child{border-bottom:none}.ed{font-weight:500;color:var(--text)}
+.rtl{direction:rtl;text-align:right}
+.dlist{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.ditem{display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:var(--radius);padding:10px 12px}
+.dico{font-size:22px;color:#A32D2D;flex-shrink:0}
+.dinf{flex:1;min-width:0}.dnam{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dmet{font-size:11px;color:var(--text2);margin-top:2px}
+.dact{display:flex;gap:6px;flex-shrink:0}
+.uz{border:1.5px dashed var(--border2);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;color:var(--text2);font-size:13px;transition:background 0.15s;margin-bottom:12px;display:block}
+.uz:hover{background:var(--bg2)}.uz input{display:none}
+.filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.ftag{padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:0.5px solid var(--border2);background:transparent;color:var(--text2);white-space:nowrap}
+.ftag.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.fcount{font-size:12px;color:var(--text2);margin-left:4px}
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;z-index:100}
+.mbg.open{display:flex}
+.modal{background:var(--bg);border-radius:var(--rlg);padding:24px;width:90%;max-width:500px;max-height:90vh;overflow-y:auto}
+.mw{max-width:680px}.mxl{max-width:760px}
+.modal h2{font-size:16px;font-weight:500;margin-bottom:20px}
+.fg{margin-bottom:12px}.fg label{display:block;font-size:12px;color:var(--text2);margin-bottom:4px}
+.fg input,.fg select,.fg textarea{width:100%;padding:8px 10px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-size:13px;font-family:inherit}
+.fg textarea{resize:vertical}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mf{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.empty{text-align:center;padding:2rem;color:var(--text2);font-size:14px}
+.sse{margin-bottom:24px}.sse h3{font-size:14px;font-weight:500;margin-bottom:12px;padding-bottom:8px;border-bottom:0.5px solid var(--border)}
+.srow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.srow input{flex:1;padding:7px 10px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-size:13px;font-family:inherit}
+.snum{width:24px;height:24px;border-radius:50%;background:var(--pl);color:var(--purple);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ltabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.ltab{padding:6px 14px;border:0.5px solid var(--border2);border-radius:20px;font-size:13px;cursor:pointer}
+.ltab.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.cfield{background:var(--bg2);border-radius:var(--radius);padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cflabel{font-size:11px;color:var(--text2);margin-bottom:3px}
+.cfval{font-weight:500;font-size:13px}
+@media(max-width:600px){.ig{grid-template-columns:1fr}.sr{grid-template-columns:1fr 1fr}.fr{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="lcard">
+    <div style="font-size:40px;margin-bottom:12px">💎</div>
+    <h1>Assouline Wigs</h1>
+    <p>Enter your password to access client files</p>
+    <div class="lerr" id="lerr">Incorrect password.</div>
+    <input type="password" id="pwIn" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/>
+    <button class="btn bp" style="width:100%;justify-content:center;margin-top:4px" onclick="doLogin()"><i class="ti ti-lock-open"></i> Access</button>
+  </div>
+</div>
+
+<div id="appScreen">
+  <div class="topbar">
+    <h1>💎 Assouline Wigs</h1>
+    <div class="sw"><i class="ti ti-search"></i><input type="text" id="srch" placeholder="Search by name, phone, email..." oninput="filterClients()"/></div>
+    <button class="btn bp" onclick="openNewClient()"><i class="ti ti-plus"></i> New client</button>
+    <button class="btn" onclick="openSettings()"><i class="ti ti-settings"></i></button>
+    <button class="btn" onclick="doLogout()"><i class="ti ti-logout"></i></button>
+    <div class="sync"><div class="sdot" id="sdot"></div><span id="slbl">—</span></div>
+  </div>
+  <div class="content">
+    <div class="filters" id="filterBar"></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+  <span style="font-size:13px;color:var(--text2)" id="clientCount"></span>
+  <select id="sortSel" onchange="renderGrid()" style="padding:5px 10px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-size:12px;cursor:pointer">
+    <option value="alpha">A → Z</option>
+    <option value="recent">Most recent first</option>
+    <option value="orders">Has orders first</option>
+  </select>
+</div>
+<div class="cgrid" id="cgrid"></div>
+    <div class="dp" id="dp"></div>
+  </div>
+</div>
+
+<!-- Client Modal -->
+<div class="mbg" id="mClient"><div class="modal">
+  <h2 id="mClientTitle">New client</h2>
+  <div class="fr"><div class="fg"><label>First name *</label><input id="fFN" placeholder="Sarah"/></div><div class="fg"><label>Last name</label><input id="fLN" placeholder="Cohen"/></div></div>
+  <div class="fr"><div class="fg"><label>Phone</label><input id="fPh" placeholder="+972..."/></div><div class="fg"><label>Email</label><input id="fEm" placeholder="email@..."/></div></div>
+  <div class="fg"><label>Address</label><input id="fAd" placeholder="City, street..."/></div>
+  <div class="fr"><div class="fg"><label>Country</label><input id="fCo" placeholder="Israel"/></div><div class="fg"><label>Language</label><select id="fLg"><option value="en">English</option><option value="he">Hebrew / עברית</option><option value="fr">French</option></select></div></div>
+  <div class="fg"><label>תעודת זהות / Passport number</label><input id="fID" placeholder="ID or passport number"/></div>
+  <div class="fg"><label>Notes & preferences</label><textarea id="fNo" style="min-height:70px" placeholder="Style, allergies, measurements..."></textarea></div>
+  <div class="mf"><button class="btn" onclick="closeModal('mClient')">Cancel</button><button class="btn bp" onclick="saveClient()">Save client</button></div>
+</div></div>
+
+<!-- Order Modal -->
+<div class="mbg" id="mOrder"><div class="modal">
+  <h2>Add order</h2>
+  <div class="fr"><div class="fg"><label>Wig type *</label><input id="oTy" placeholder="Full lace, Bob..."/></div><div class="fg"><label>Hair color</label><input id="oCo" placeholder="Natural brown..."/></div></div>
+  <div class="fr"><div class="fg"><label>Length (cm)</label><input id="oLe" placeholder="40"/></div><div class="fg"><label>Cap size</label><input id="oCs" placeholder="S / M / L"/></div></div>
+  <div class="fg"><label>Price type</label><select id="oPt" onchange="updateVAT()"><option value="TTC">TTC — incl. VAT 18%</option><option value="HT">HT — excl. VAT (+ 18%)</option><option value="EX">Export — no VAT</option></select></div>
+  <div class="fr"><div class="fg"><label>Price entered (₪)</label><input id="oTo" type="number" placeholder="8500" oninput="updateVAT()"/></div><div class="fg"><label>Deposit paid (₪)</label><input id="oDp" type="number" placeholder="2000"/></div></div>
+  <div id="vatBox" style="background:var(--pl);border-radius:var(--radius);padding:10px 14px;font-size:13px;margin-bottom:8px;display:none;color:var(--purple)"><div id="vatTxt"></div></div>
+  <div class="fg"><label>Stage</label><select id="oSt"><option value="-1">— Not started —</option></select></div>
+  <div class="fg"><label>Notes</label><textarea id="oNo" style="min-height:60px" placeholder="Deadlines, requests..."></textarea></div>
+  <div class="mf"><button class="btn" onclick="closeModal('mOrder')">Cancel</button><button class="btn bp" onclick="saveOrder()">Save order</button></div>
+</div></div>
+
+<!-- Stage Modal -->
+<div class="mbg" id="mStage"><div class="modal">
+  <h2>Update production stage</h2>
+  <div class="fg"><label>New stage</label><select id="ssSt"><option value="-1">— Not started —</option></select></div>
+  <div class="fg"><label>Internal note (optional)</label><textarea id="ssNo" style="min-height:60px"></textarea></div>
+  <div style="background:var(--pl);border-radius:var(--radius);padding:10px 14px;font-size:13px;color:var(--purple)"><i class="ti ti-mail"></i> After saving you can send an update email.</div>
+  <div class="mf"><button class="btn" onclick="closeModal('mStage')">Cancel</button><button class="btn bp" onclick="saveStage()">Save & continue</button></div>
+</div></div>
+
+<!-- Email Modal -->
+<div class="mbg" id="mEmail"><div class="modal mxl">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <h2 style="margin:0"><i class="ti ti-mail"></i> Send update email</h2>
+    <button class="btn bsm" onclick="closeModal('mEmail')"><i class="ti ti-x"></i></button>
+  </div>
+  <div style="font-size:13px;color:var(--text2);margin-bottom:14px">Choose language, edit if needed, then send.</div>
+  <div class="ltabs"><div class="ltab active" id="lt_en" onclick="switchELang('en')">🇬🇧 English</div><div class="ltab" id="lt_fr" onclick="switchELang('fr')">🇫🇷 Français</div><div class="ltab" id="lt_he" onclick="switchELang('he')">🇮🇱 עברית</div></div>
+  <div class="fg"><label>Subject</label><input id="eSu"/></div>
+  <div class="fg"><label>Message</label><textarea id="eBo" style="min-height:240px;font-size:13px;line-height:1.7"></textarea></div>
+  <div class="fg"><label>To</label><input id="eTo"/></div>
+  <div class="mf"><button class="btn" onclick="closeModal('mEmail')">Cancel</button><button class="btn bp" onclick="sendEmail()"><i class="ti ti-send"></i> Open in Gmail</button></div>
+</div></div>
+
+<!-- Note Modal -->
+<div class="mbg" id="mNote"><div class="modal">
+  <h2>Add note</h2>
+  <div class="fg"><label>Note</label><textarea id="nTx" style="min-height:100px"></textarea></div>
+  <div class="fg"><label>Type</label><select id="nTy"><option value="note">Note</option><option value="call">Phone call</option><option value="message">WhatsApp</option><option value="meeting">Meeting</option></select></div>
+  <div class="mf"><button class="btn" onclick="closeModal('mNote')">Cancel</button><button class="btn bp" onclick="saveNote()">Save</button></div>
+</div></div>
+
+<!-- Payment Modal -->
+<div class="mbg" id="mPay"><div class="modal">
+  <h2>Record payment</h2>
+  <div class="fg"><label>Amount (₪)</label><input id="pyAm" type="number"/></div>
+  <div class="fg"><label>Note</label><input id="pyNo" placeholder="Cash, transfer..."/></div>
+  <div class="mf"><button class="btn" onclick="closeModal('mPay')">Cancel</button><button class="btn bp" onclick="savePay()">Save</button></div>
+</div></div>
+
+<!-- EasyCount Modal -->
+<div class="mbg" id="mEC"><div class="modal mw">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h2 style="margin:0">📄 EasyCount document</h2>
+    <button class="btn bsm" onclick="closeModal('mEC')"><i class="ti ti-x"></i></button>
+  </div>
+  <div id="ecContent"></div>
+  <div class="mf">
+    <button class="btn" onclick="closeModal('mEC')">Cancel</button>
+    <a id="ecLink" href="#" target="_blank" class="btn bp" onclick="ecOpened()"><i class="ti ti-external-link"></i> Open in EasyCount</a>
+  </div>
+</div></div>
+
+<!-- Isracard Modal -->
+<div class="mbg" id="mIC"><div class="modal">
+  <h2>💳 Isracard payment</h2>
+  <div id="icContent"></div>
+  <div class="mf"><button class="btn" onclick="closeModal('mIC')">Cancel</button><button class="btn bp" onclick="confirmPay()"><i class="ti ti-check"></i> Confirm payment received</button></div>
+</div></div>
+
+<!-- PDF Viewer -->
+<div class="mbg" id="mPDF"><div class="modal mw">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h2 style="margin:0" id="pdfTitle">Document</h2>
+    <button class="btn bsm" onclick="closeModal('mPDF')"><i class="ti ti-x"></i></button>
+  </div>
+  <div id="pdfContent"></div>
+</div></div>
+
+<!-- Settings Modal -->
+<div class="mbg" id="mSettings"><div class="modal mw">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+    <h2 style="margin:0"><i class="ti ti-settings"></i> Settings</h2>
+    <button class="btn bsm" onclick="closeModal('mSettings')"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="sse"><h3>Production stages</h3><div id="stageEd"></div><button class="btn bsm" onclick="addStage()" style="margin-top:6px"><i class="ti ti-plus"></i> Add stage</button></div>
+  <div class="sse"><h3>Change password</h3>
+    <div class="fr"><div class="fg"><label>New password</label><input type="password" id="pw1"/></div><div class="fg"><label>Confirm</label><input type="password" id="pw2"/></div></div>
+    <div id="pwMsg" style="font-size:13px;margin-bottom:8px;display:none"></div>
+    <button class="btn bsm bp" onclick="changePw()">Update password</button>
+  </div>
+  <div class="mf"><button class="btn" onclick="closeModal('mSettings')">Cancel</button><button class="btn bp" onclick="saveSettings()">Save settings</button></div>
+</div></div>
+
+<script>
+// ═══════════════════════════════
+// CONFIG
+// ═══════════════════════════════
+const SUPA_URL = 'https://vstmwpvskndhtizkshll.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZzdG13cHZza25kaHRpemtzaGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4NjM4NzcsImV4cCI6MjA5NTQzOTg3N30.X_Lo8Io1hXqYZHqLPdAb9H8MHH6zEQZbiUMM4X5F2pA';
+const DEFAULT_PW = 'assouline2025';
+const STUDIO = 'Assouline Wigs';
+const ISRACARD = 'https://www.isracard360.co.il/system/dashboard/get-paid/instant';
+const EC_TYPE = { quote:9999, receipt:400, invoice:320 };
+
+// ═══════════════════════════════
+// SUPABASE
+// ═══════════════════════════════
+const H = { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY };
+async function sbGet(t) {
+  try {
+    const r = await fetch(SUPA_URL+'/rest/v1/'+t+'?select=*&order=id.asc&limit=1000', {
+      headers: { ...H, 'Range-Unit': 'items', 'Range': '0-999', Prefer: 'count=none' }
+    });
+    return r.ok ? r.json() : [];
+  } catch(e) { return []; }
+}
+async function sbIns(t, d) { try { const r = await fetch(SUPA_URL+'/rest/v1/'+t, {method:'POST', headers:{...H,'Content-Type':'application/json',Prefer:'return=representation'}, body:JSON.stringify(d)}); const j = await r.json(); return Array.isArray(j)?j[0]:j; } catch(e) { return null; } }
+async function sbUpd(t, id, d) { try { await fetch(SUPA_URL+'/rest/v1/'+t+'?id=eq.'+id, {method:'PATCH', headers:{...H,'Content-Type':'application/json'}, body:JSON.stringify(d)}); } catch(e) {} }
+async function sbDel(t, id) { try { await fetch(SUPA_URL+'/rest/v1/'+t+'?id=eq.'+id, {method:'DELETE', headers:H}); } catch(e) {} }
+
+// ═══════════════════════════════
+// STATE
+// ═══════════════════════════════
+let clients = [], settings = { stages: ['Measurements taken','Base construction','Hair weaving / knotting','Finishing & styling','Quality control','Ready for delivery','Delivered to client','Sent for SAV / repair','Returned from SAV'], password: DEFAULT_PW };
+let settingsId = null, activeId = null, activeTab = 'info';
+let editCid = null, orderCid = null, stageCid = null, stageOid = null;
+let noteCid = null, payCid = null, payOid = null;
+let ecCid = null, ecOid = null, ecType = null;
+let icCid = null, icOid = null;
+let eLang = 'en', eCid = null, eOid = null, eStage = null;
+
+// ═══════════════════════════════
+// AUTH
+// ═══════════════════════════════
+function doLogin() {
+  const pw = document.getElementById('pwIn').value;
+  const stored = settings.password || DEFAULT_PW;
+  if (pw === stored) {
+    sessionStorage.setItem('wa','1');
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appScreen').style.display = 'block';
+    loadAndRender();
+  } else {
+    document.getElementById('lerr').style.display = 'block';
+    document.getElementById('pwIn').value = '';
+  }
+}
+function doLogout() { sessionStorage.removeItem('wa'); location.reload(); }
+
+window.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'none';
+  loadSettingsSync();
+  if (sessionStorage.getItem('wa') === '1') {
+    document.getElementById('appScreen').style.display = 'block';
+    loadAndRender();
+  } else {
+    document.getElementById('loginScreen').style.display = 'flex';
+  }
+});
+
+function loadSettingsSync() {
+  try { const r = localStorage.getItem('awSettings'); if(r) { const d = JSON.parse(r); settings = Object.assign(settings, d); } } catch(e) {}
+}
+
+async function loadAndRender() {
+  setSS('saving','Loading...');
+  try {
+    const sr = await sbGet('app_settings');
+    if (sr && sr.length) { settingsId = sr[0].id; settings = Object.assign(settings, sr[0].data); localStorage.setItem('awSettings', JSON.stringify(settings)); }
+  } catch(e) {}
+  try {
+    const cr = await sbGet('clients');
+    if (cr) clients = cr.map(function(r) { const d = r.data; d._sid = r.id; return d; });
+  } catch(e) {}
+  setSS('ok','Connected ✓');
+  buildFilterBar();
+  renderGrid();
+  if (clients.length) openClient(clients[0].id);
+}
+
+// ═══════════════════════════════
+// SYNC
+// ═══════════════════════════════
+function setSS(s, l) { const d=document.getElementById('sdot'),lb=document.getElementById('slbl'); if(d){d.className='sdot '+s;lb.textContent=l;} }
+async function saveClient_sb(c) {
+  setSS('saving','Saving...');
+  try {
+    const data = JSON.parse(JSON.stringify(c)); delete data._sid;
+    if (c._sid) { await sbUpd('clients', c._sid, {data}); }
+    else { const r = await sbIns('clients', {data}); if(r&&r.id) c._sid = r.id; }
+    setSS('ok','Saved ✓');
+  } catch(e) { setSS('error','Save failed'); }
+}
+async function saveSettings_sb() {
+  setSS('saving','Saving...');
+  try {
+    const data = { stages: settings.stages, password: settings.password };
+    if (settingsId) { await sbUpd('app_settings', settingsId, {data}); }
+    else { const r = await sbIns('app_settings', {data}); if(r&&r.id) settingsId=r.id; }
+    localStorage.setItem('awSettings', JSON.stringify(settings));
+    setSS('ok','Saved ✓');
+  } catch(e) { setSS('error','Save failed'); }
+}
+
+// ═══════════════════════════════
+// HELPERS
+// ═══════════════════════════════
+const AVB=['#EEEDFE','#E1F5EE','#FAEEDA','#E6F1FB','#FAECE7','#FBEAF0'];
+const AVF=['#534AB7','#0F6E56','#854F0B','#185FA5','#993C1D','#993356'];
+const NICO={note:'ti-note',call:'ti-phone',message:'ti-message',meeting:'ti-users'};
+function gc(id){return clients.find(function(c){return c.id===id})}
+function go(c,oid){return (c.orders||[]).find(function(o){return o.id===oid})}
+function ini(c){return (c.firstName[0]+((c.lastName||'')[0]||'')).toUpperCase()}
+function avs(c){var i=c.id%6;return 'background:'+AVB[i]+';color:'+AVF[i]}
+function paid(o){return (o.deposit||0)+(o.extraPayments||0)}
+function bal(o){return (o.total||0)-paid(o)}
+function tod(){return new Date().toISOString().split('T')[0]}
+function lstat(c){return (c.orders&&c.orders.length)?c.orders[c.orders.length-1].status:null}
+function slabel(i){return settings.stages[i]||('Stage '+(i+1))}
+function sbcls(i,tot){var p=tot<=1?1:i/(tot-1);if(p<0.3)return'bb';if(p<0.6)return'bpu';if(p<0.8)return'ba';if(p<0.95)return'bg';return'br'}
+function sbadge(s){if(s===null||s===-1||s===undefined)return '<span class="badge bgy">No orders</span>';return '<span class="badge '+sbcls(s,settings.stages.length)+'">'+slabel(s)+'</span>'}
+function fillStageSelect(sel, cur) {
+  var h='<option value="-1">— Not started —</option>';
+  settings.stages.forEach(function(s,i){h+='<option value="'+i+'"'+(i==cur?' selected':'')+'>'+(i+1)+' · '+s+'</option>';});
+  document.getElementById(sel).innerHTML=h;
+  if(cur!==undefined)document.getElementById(sel).value=cur;
+}
+function pdet(pt,price){
+  var p=parseFloat(price)||0;
+  if(pt==='HT'){var vat=Math.round(p*0.18*100)/100;return{ht:p,vat:vat,ttc:Math.round((p+vat)*100)/100}}
+  if(pt==='TTC'){var ht=Math.round((p/1.18)*100)/100;return{ht:ht,vat:Math.round((p-ht)*100)/100,ttc:p}}
+  return{ht:p,vat:0,ttc:p}
+}
+
+// ═══════════════════════════════
+// VAT CALCULATOR
+// ═══════════════════════════════
+function updateVAT(){
+  var pt=document.getElementById('oPt').value;
+  var p=parseFloat(document.getElementById('oTo').value)||0;
+  var box=document.getElementById('vatBox');
+  var txt=document.getElementById('vatTxt');
+  if(!p){box.style.display='none';return}
+  box.style.display='block';
+  var d=pdet(pt,p);
+  if(pt==='HT') txt.innerHTML='<b>HT:</b> '+d.ht.toLocaleString()+'₪ &nbsp;·&nbsp; <b>VAT 18%:</b> '+d.vat.toLocaleString()+'₪ &nbsp;·&nbsp; <b>TTC:</b> <strong>'+d.ttc.toLocaleString()+'₪</strong>';
+  else if(pt==='TTC') txt.innerHTML='<b>TTC:</b> '+d.ttc.toLocaleString()+'₪ &nbsp;·&nbsp; <b>HT:</b> '+d.ht.toLocaleString()+'₪ &nbsp;·&nbsp; <b>VAT:</b> '+d.vat.toLocaleString()+'₪';
+  else txt.innerHTML='<b>Export (no VAT):</b> '+d.ttc.toLocaleString()+'₪';
+}
+
+// ═══════════════════════════════
+// GRID
+// ═══════════════════════════════
+
+var activeFilter = 'all';
+function filterClients(){renderGrid()}
+function setFilter(f){activeFilter=f;renderGrid()}
+function buildFilterBar(){
+  var counts = {};
+  clients.forEach(function(c){ var co=c.country||'Other'; counts[co]=(counts[co]||0)+1; });
+  var countries = Object.keys(counts).sort();
+  var h = '<button class="ftag'+(activeFilter==='all'?' active':'')+'" onclick="setFilter(\'all\')">All ('+clients.length+')</button>';
+  countries.forEach(function(co){
+    h+='<button class="ftag'+(activeFilter===co?' active':'')+'" onclick="setFilter(\''+co.replace(/'/g,"\'")+'\')">'+co+' ('+counts[co]+')</button>';
+  });
+  var fb=document.getElementById('filterBar');if(fb)fb.innerHTML=h;
+}
